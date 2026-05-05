@@ -1,0 +1,354 @@
+/* Import Modern Font (Poppins) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Soft, minimal background */
+    --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    
+    /* Button gradients */
+    --btn-gradient: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+    --btn-gradient-hover: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    
+    /* Pollution levels */
+    --low-color: #10b981;
+    --mod-color: #f59e0b;
+    --high-color: #ef4444;
+    
+    /* Shadows */
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-btn: 0 10px 15px -3px rgba(37, 99, 235, 0.4);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    color: var(--text-main);
+}
+
+/* Main Container (Card UI) */
+.container {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    padding: 48px 36px;
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* Typography */
+h1 {
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: var(--text-main);
+    margin-bottom: 8px;
+    letter-spacing: -0.025em;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    margin-bottom: 36px;
+    font-size: 1.125rem;
+    font-weight: 400;
+}
+
+/* Button Styling */
+.btn {
+    background: var(--btn-gradient);
+    color: white;
+    border: none;
+    padding: 16px 48px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.25s ease-in-out;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn:hover:not(:disabled) {
+    background: var(--btn-gradient-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-btn);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+    opacity: 0.6;
+}
+
+/* Loader Animation Styles */
+.loader-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 48px;
+    gap: 16px;
+    animation: fadeIn 0.4s ease;
+}
+
+.loader-container p {
+    color: var(--primary);
+    font-weight: 500;
+    font-size: 1.1rem;
+    animation: pulseText 1.5s infinite;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(59, 130, 246, 0.15);
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulseText {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Staggered Card Animation */
+.animate-card {
+    animation: slideUpFadeIn 0.5s ease backwards;
+}
+
+@keyframes slideUpFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Results Grid */
+.results-container {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    opacity: 0; /* Updated via JS visible class */
+    transition: opacity 0.5s ease;
+}
+
+.results-container.visible {
+    opacity: 1;
+}
+
+/* Result Cards */
+.card {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: left;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+    /* Soft top border to pair with levels */
+    border-top: 4px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.pollutant-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+.pollutant-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.1;
+}
+
+/* Pollution Level Styling (Badge) */
+.pollutant-level {
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    text-transform: capitalize;
+}
+
+/* Badge dot */
+.pollutant-level::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* Error box */
+.error-message {
+    color: var(--high-color);
+    background-color: rgba(239, 68, 68, 0.1);
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 24px;
+    display: none;
+    font-weight: 500;
+}
+
+/* Placeholder text */
+.placeholder-text {
+    color: var(--text-muted);
+    margin-top: 48px;
+    font-style: italic;
+    font-size: 1.05rem;
+}
+
+/* Responsiveness */
+@media (max-width: 640px) {
+    .container {
+        padding: 32px 20px;
+        border-radius: 16px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .btn {
+        width: 100%; /* Full width button on mobile */
+    }
+    
+    .results-container {
+        grid-template-columns: 1fr; /* Cards stack vertically */
+        gap: 16px;
+    }
+}
+
+/* Live Data Preview Section */
+.preview-section {
+    margin-top: 48px;
+    animation: fadeIn 0.4s ease;
+}
+
+.metadata-box {
+    background: #f1f5f9;
+    border-radius: 12px;
+    padding: 16px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    text-align: left;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.metadata-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.metadata-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.metadata-value {
+    font-size: 1rem;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.preview-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.preview-card h3 {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.preview-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.preview-table th, .preview-table td {
+    padding: 8px 4px;
+    text-align: left;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.preview-table th {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.preview-table tr:last-child td {
+    border-bottom: none;
+}

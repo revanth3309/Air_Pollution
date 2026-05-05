@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Pollution Prediction</title>
+    <!-- Import Modern Font (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Link External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Air Pollution Prediction</h1>
+        <p class="subtitle">Get real-time pollution insights</p>
+
+        <div class="button-group" style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <button id="real-predict-btn" class="btn" onclick="fetchPredictions('/real-predict')">
+                Tomorrow Prediction
+            </button>
+        </div>
+
+        <div id="error-box" class="error-message">
+            Something went wrong fetching predictions. Please try again.
+        </div>
+
+        <div id="loader" class="loader-container">
+            <div class="spinner"></div>
+            <p>Analyzing air quality...</p>
+        </div>
+
+        <div id="placeholder" class="placeholder-text">
+            Click the button above to view current pollution predictions
+        </div>
+
+        <div id="results" class="results-container">
+            <!-- Cards appended here via JavaScript -->
+        </div>
+
+        <div id="preview-section" class="preview-section" style="display: none;">
+            <!-- Metadata and tables appended here via JavaScript -->
+        </div>
+    </div>
+
+    <!-- Link External JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
